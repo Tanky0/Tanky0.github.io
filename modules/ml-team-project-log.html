@@ -91,7 +91,7 @@
             <section class="content-section" id="scope">
                 <h2>Scope</h2>
 
-                <p class="deadline"><strong>Covers Units 1 to 6</strong> &middot; Due 30 November 2026 &middot; Evidences learning outcomes 1 to 4</p>
+                <p class="deadline"><strong>Covers Units 1 to 6</strong> &middot; Due 30 November 2026 &middot; Submitted 27 November 2026 &middot; Evidences learning outcomes 1 to 4</p>
 
                 <p>The assignment is on the <a href="machine-learning.html#assignment-team-project">module page</a>. This log records Group B&rsquo;s decisions and my part in them to the end of Unit 6.</p>
             </section>
@@ -186,6 +186,12 @@
                         <tr><td>16 Nov</td><td>Second call confirmed for 18 November, as no one objected</td></tr>
                         <tr><td>17 Nov</td><td>A.A. pushed the network rerun and both tables (notebook 06); E.S. added Figure 1</td></tr>
                         <tr><td>18 Nov</td><td>I ran the final test once in notebook 07 and posted the results to the group and the run log. I added review comments on every section for the second call</td></tr>
+                        <tr><td>18 Nov</td><td>I cancelled the second call rather than postpone it, as the dates were tight. Instead, each of my review comments in the Doc named the member it was for, with replies due by 20 November; a comment left unanswered counted as agreed</td></tr>
+                        <tr><td>21 Nov</td><td>I applied the comments left unanswered, as agreed, and posted the full revised text with each change and its reason, for review by 24 November. I added notebook 10 to record two report checks, and corrected the README</td></tr>
+                        <tr><td>22 Nov</td><td>I added the later checks to the run log, without rerunning any model. E.S. updated Figure 2</td></tr>
+                        <tr><td>23 Nov</td><td>S.M. updated Figure 1</td></tr>
+                        <tr><td>25 Nov</td><td>Turnitin check on the merged report: 13% similarity</td></tr>
+                        <tr><td>27 Nov</td><td>I submitted Group B&rsquo;s report at 07:20, three days and 16 hours before the deadline, and my peer evaluation at 07:31</td></tr>
                         <tr><td>30 Nov</td><td>Submission deadline for the team report and the peer review, 23:55</td></tr>
                     </tbody>
                 </table>
@@ -195,13 +201,13 @@
             <section class="content-section" id="results">
                 <h2>Results</h2>
 
-                <p>On the 9,781 hidden listings, the average error was 1.05 reviews per month for the median guess, 1.01 for the straight-line model and 0.93 for the network. In the five practice rounds, the network&rsquo;s error was lower than the straight-line model&rsquo;s every time, but 0 of 5 rounds reached our agreed bar of a 10% cut.</p>
+                <p>The submitted report is titled &ldquo;Review activity and minimum stays in New York Airbnb listings: what does a neural network add?&rdquo; Before modelling, we agreed on a practical bar, not a statistical test: the network had to cut linear regression&rsquo;s error by at least 10% in four of the five practice rounds. It beat linear regression in every round, by 6.0 to 8.6%, so it never reached the bar. On the 9,781 hidden listings, the average error was 1.05 reviews per month for the median benchmark, 1.01 for linear regression and 0.93 for the network, 7.9% lower than linear regression. The bar applied only to the practice rounds, so this single test result is reported without a pass or fail. In one round, training the network with squared rather than absolute error cut its advantage from 7.3% to 4.6%. The report found that part of the gain came from the training loss, not the network&rsquo;s design, and recommends comparing any future network with linear regression trained on the same loss.</p>
             </section>
 
             <section class="content-section" id="my-contribution">
                 <h2>My Contribution</h2>
 
-                <p>As lead and integrator I hold the deadlines, the minutes and the contact with the tutor, and I will merge and submit the report. So far, I have posted the first proposal on 23 October, gathered the five signatures on the contract and sent it to the tutor, put four scope questions to her, and set up the shared Doc, the GitHub repository and the Colab route. My first look at the data (notebook 01-load-and-inspect-ad.ipynb) covered 48,895 listings, 21% of them never reviewed, and showed why availability could not serve as a target. I proposed a first test split, kept for the record once S.M.&rsquo;s better-balanced split replaced it, and I chaired the kick-off and wrote the minutes. I drafted the introduction for the first drafts on 13 November and rewrote the conclusion around the final results on 18 November. I ran the final test myself, once, in notebook 07 on 18 November: each model was refitted on all 39,114 development listings and scored once on the 9,781 hidden ones, with the network&rsquo;s training length fixed beforehand at 34 epochs from the practice rounds.</p>
+                <p>As lead and integrator I hold the deadlines, the minutes and the contact with the tutor, and I merged and submitted the report. So far, I have posted the first proposal on 23 October, gathered the five signatures on the contract and sent it to the tutor, put four scope questions to her, and set up the shared Doc, the GitHub repository and the Colab route. My first look at the data (notebook 01-load-and-inspect-ad.ipynb) covered 48,895 listings, 21% of them never reviewed, and showed why availability could not serve as a target. I proposed a first test split, kept for the record once S.M.&rsquo;s better-balanced split replaced it, and I chaired the kick-off and wrote the minutes. I drafted the introduction for the first drafts on 13 November and rewrote the conclusion around the final results on 18 November. I ran the final test myself, once, in notebook 07 on 18 November: each model was refitted on all 39,114 development listings and scored once on the 9,781 hidden ones, with the network&rsquo;s training length fixed beforehand at 34 epochs from the practice rounds. After the second call was cancelled on 18 November, I reviewed every section in the Doc through comments addressed to each owner. From 21 November I merged the report, posting each change and its reason for the group to review. I recorded the two checks the report relies on in notebook 10, and I submitted the report on 27 November, the date agreed at the kick-off.</p>
             </section>
 
             <section class="content-section" id="feedback-received">
@@ -218,7 +224,7 @@
                         <tr><td>Extra data</td><td>Use AB_NYC_2019.csv as the main source. Any extra data must be justified, compatible with it and credited, and must help answer the business question.</td><td>E.S. first raised the September 2026 Inside Airbnb snapshot (Inside Airbnb, 2026). On 31 October I proposed keeping to the Kaggle file: the snapshot is seven years newer, many listings changed after the 2023 rules, justifying it would cost words and time we do not have, and the listing titles already give us text. The group decides by 6 November.</td></tr>
                         <tr><td>Comparison model</td><td>A simple linear regression baseline is allowed; Track 2 must still apply deep learning. The comparison can show what the network adds and its limits.</td><td>Matches our plan: S.N.&rsquo;s comparison model and A.A.&rsquo;s network are tested on the same split.</td></tr>
                         <tr><td>Cross-track discussion</td><td>Held in the Student Lounge on Moodle after the 30 November deadline, not before. Each group posts a short overview: business question, track and approach, method and modelling choices, key findings and business implications, and limitations or lessons. It is not marked and is not part of the 1,000-word report (announcement of 10 November).</td><td>Our focus stays on the analysis and the report until submission.</td></tr>
-                        <tr><td>Report identification</td><td>Name the group and all its members; one member submits for the team.</td><td>The report will carry Group B and our five names, and I will submit it.</td></tr>
+                        <tr><td>Report identification</td><td>Name the group and all its members; one member submits for the team.</td><td>The report carries Group B and our five names, and I submitted it on 27 November.</td></tr>
                         <tr><td>Business question</td><td>Keep guest demand and host availability apart, as different factors may drive them; support our reading of the 2023 New York rules with sources; reflect the limits of 2019 data.</td><td>Demand is our only target, with availability descriptive since 27 October. The New York rules will be cited from appropriate sources, and the limitations will cover the 2019 snapshot, reviews as a stand-in for demand, and why availability is not a target.</td></tr>
                         <tr><td>Text input (follow-up)</td><td>A neural network meets Track 2. Listing titles are a reasonable text input if we show how they help predict review activity, justify how the text is represented and explain how the model processes it, and critically evaluate what deep learning adds.</td><td>Titles stay a possible add-on if time allows; if used, the method section will justify the representation.</td></tr>
                         <tr><td>Word count (follow-up)</td><td>At most 1,000 words. Images, references, the table of contents and appendices are excluded, and so are figure captions, results tables and the AI acknowledgement; keep them concise.</td><td>Our Doc counted words in results tables; the rule needs updating there.</td></tr>
@@ -272,6 +278,16 @@
                 <figure class="forum-shot">
                     <img src="../assets/images/ml-team-report-history.png" alt="Version history of the shared Google Doc on 18 November 2026 at 12:07, current version saved by Anne Dayer. The Report tab shows the new title block, Review activity and minimum stays in New York Airbnb listings: what does a neural network add?, Group B, Track 2: Deep Learning, and the edited introduction. The line listing members&rsquo; names is covered by a grey box." width="1440" height="732" loading="lazy">
                     <figcaption>Screenshot 8. Version history of the shared Doc on 18 November at 12:07: my title block and introduction edits, saved under my name. Members&rsquo; names are covered.</figcaption>
+                </figure>
+
+                <figure class="forum-shot">
+                    <img src="../assets/images/ml-team-report-submission.png" alt="Submission status page for Group B: attempt 1, submitted for grading, not graded, submitted 3 days 16 hours early, last modified Friday 27 November 2026 at 7:20 AM, with the file Group B - Track 2 - Development Team Project - Project Report.docx and Turnitin status queued." width="1440" height="777" loading="lazy">
+                    <figcaption>Screenshot 9. My submission of Group B&rsquo;s team report on 27 November 2026 at 07:20, three days and 16 hours before the deadline.</figcaption>
+                </figure>
+
+                <figure class="forum-shot">
+                    <img src="../assets/images/ml-team-peer-evaluation-submission.png" alt="Submission status page: attempt 1, submitted for grading, not graded, submitted 3 days 16 hours early, last modified Friday 27 November 2026 at 7:31 AM, with the file Machine Learning - Group B - Peer evaluation.docx and Turnitin status queued." width="1440" height="756" loading="lazy">
+                    <figcaption>Screenshot 10. My individual peer evaluation, submitted on 27 November 2026 at 07:31. Its content stays private.</figcaption>
                 </figure>
 
             </section>
