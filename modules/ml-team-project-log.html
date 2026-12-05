@@ -91,7 +91,7 @@
             <section class="content-section" id="scope">
                 <h2>Scope</h2>
 
-                <p class="deadline"><strong>Covers Units 1 to 6</strong> &middot; Due 30 November 2026 &middot; Submitted 27 November 2026 &middot; Evidences learning outcomes 1 to 4</p>
+                <p class="deadline"><strong>Covers Units 1 to 6</strong> &middot; Due 30 November 2026 &middot; Submitted 27 November 2026 &middot; Marked 5 December 2026 &middot; Evidences learning outcomes 1 to 4</p>
 
                 <p>The assignment is on the <a href="machine-learning.html#assignment-team-project">module page</a>. This log records Group B&rsquo;s decisions and my part in them to the end of Unit 6.</p>
             </section>
@@ -193,6 +193,10 @@
                         <tr><td>25 Nov</td><td>Turnitin check on the merged report: 13% similarity</td></tr>
                         <tr><td>27 Nov</td><td>I submitted Group B&rsquo;s report at 07:20, three days and 16 hours before the deadline, and my peer evaluation at 07:31</td></tr>
                         <tr><td>30 Nov</td><td>Submission deadline for the team report and the peer review, 23:55</td></tr>
+                        <tr><td>1 Dec</td><td>I posted Group B&rsquo;s cross-track overview in the Student Lounge: &ldquo;When is a better prediction worth a more complex model?&rdquo;</td></tr>
+                        <tr><td>2 Dec</td><td>L.K. replied for Group A (Track 1). Their clustering of hosts found a long-stay group, but minimum stay hardly changed their price model&rsquo;s error. L.K. asked whether our network&rsquo;s gain came mainly from the neighbourhood embedding</td></tr>
+                        <tr><td>5 Dec</td><td>I replied to Group A&rsquo;s overview. Both tracks found the more complex model only a few percent better than linear regression. I asked whether they had set the gain needed in advance, and suggested checking their low-availability listings by days since last review</td></tr>
+                        <tr><td>5 Dec</td><td>The tutor graded the team report (see Feedback Received)</td></tr>
                     </tbody>
                 </table>
                 </div>
@@ -212,8 +216,23 @@
 
             <section class="content-section" id="feedback-received">
                 <h2>Feedback Received</h2>
+                <p class="deadline">Marked 5 December 2026 &middot; 77, an individual mark combining the team report and the peer evaluation</p>
 
-                <p>Dr Elizabeth Oladapo answered our four questions on 31 October, copying the group, and my four follow-up questions on the report the same afternoon. The team report itself is not yet marked.</p>
+                <p>The tutor&rsquo;s feedback under the four criteria, each weighted at 25%.</p>
+
+                <p><strong>Knowledge and understanding.</strong> A precise business question, set in its regulatory context, with reviews per month named as only a stand-in for demand, and sources woven into the argument. The question&rsquo;s strategic value was narrower than expected: it concerned how Airbnb measures review activity, not a core commercial decision. The report also did not take up Track 2&rsquo;s expectation of text or image deep learning, though listing names could have supported it, or justify a feed-forward network on tabular data.</p>
+
+                <p><strong>Application.</strong> A rigorous method: a 20% test set grouped by host, five practice rounds built the same way, preprocessing fitted within each round, two benchmarks, a threshold agreed before modelling and an input-removal check. The network itself was minimally specified, with no layer sizes, no tuning and no tree-based comparison. The gain of about 0.07 reviews per month was small, its business value not measured, and the main recommendation could be drawn from the descriptive statistics alone.</p>
+
+                <p><strong>Criticality.</strong> A relative strength. The missed 10% bar was reported honestly, the commercial case judged not established, association kept apart from cause, the small Bronx and Staten Island samples noted, and the source of the gain discussed. The loss evidence came from one round, reviews as a stand-in for 30+ night listings was discussed only briefly, links to the literature on deep learning for tabular data were limited, and limitations were scattered.</p>
+
+                <p><strong>Structure and presentation.</strong> Clear, plain English for an executive audience, with both tables numbered and cited. The figures were detached from the analysis, Figure 2 was cited before Figure 1, there were only two basic bar charts, many paragraphs ran to one or two sentences, captions carried interpretation, and the referencing had minor inconsistencies. About 970 words, within the limit.</p>
+
+                <p><strong>For improvement.</strong> Text or image deep learning for Track 2, a question tied to a core business decision, a specified and tuned network with a tree-based comparison, and a network that changes the recommendation.</p>
+
+                <p><strong>What I did with it.</strong> I proposed our business question, and I would now start from the executive decision before choosing what to predict. In my next model comparison I will report the architecture and tuning, add a tree-based model, and say what the gain is worth before claiming it.</p>
+
+                <p>Dr Elizabeth Oladapo answered our four questions on 31 October, copying the group, and my four follow-up questions on the report the same afternoon.</p>
 
                 <div class="table-scroll">
                 <table>
@@ -288,6 +307,16 @@
                 <figure class="forum-shot">
                     <img src="../assets/images/ml-team-peer-evaluation-submission.png" alt="Submission status page: attempt 1, submitted for grading, not graded, submitted 3 days 16 hours early, last modified Friday 27 November 2026 at 7:31 AM, with the file Machine Learning - Group B - Peer evaluation.docx and Turnitin status queued." width="1440" height="756" loading="lazy">
                     <figcaption>Screenshot 10. My individual peer evaluation, submitted on 27 November 2026 at 07:31. Its content stays private.</figcaption>
+                </figure>
+
+                <figure class="forum-shot">
+                    <img src="../assets/images/ml-team-crosstrack-post.png" alt="Student Lounge forum screenshot: the thread Group B, Track 2 (deep learning): when is a better prediction worth a more complex model?, posted by Anne Dayer on Tuesday 1 December 2026 at 7:38 AM, opening with the business question." width="1440" height="737" loading="lazy">
+                    <figcaption>Screenshot 11. Group B&rsquo;s cross-track overview, which I posted in the Student Lounge on 1 December 2026 at 07:38.</figcaption>
+                </figure>
+
+                <figure class="forum-shot">
+                    <img src="../assets/images/ml-team-crosstrack-reply.png" alt="Student Lounge forum screenshot: my reply to Group A, titled Peer Response - Group B (Track 2), posted on Saturday 5 December 2026 at 10:04 AM, comparing the two tracks&rsquo; model gains and discussing low-availability listings. A classmate&rsquo;s name in the greeting is covered by a grey box." width="1440" height="732" loading="lazy">
+                    <figcaption>Screenshot 12. My reply to Group A&rsquo;s overview, 5 December 2026 at 10:04. A classmate&rsquo;s name is covered.</figcaption>
                 </figure>
 
             </section>

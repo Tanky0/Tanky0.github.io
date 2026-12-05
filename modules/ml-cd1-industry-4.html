@@ -82,7 +82,7 @@
 
             <section class="content-section" id="the-activity">
                 <h2>The Activity</h2>
-                <p class="deadline"><strong>Units 1&ndash;3</strong> &middot; Posted 22 October to 3 November 2026 &middot; Tutor: Dr Elizabeth Oladapo &middot; Evidences learning outcomes 2 and 4</p>
+                <p class="deadline"><strong>Units 1&ndash;3</strong> &middot; Posted 22 October to 3 November 2026, with later replies to 5 December &middot; Tutor: Dr Elizabeth Oladapo &middot; Evidences learning outcomes 2 and 4</p>
                 <p><strong>Discussion question:</strong> read Metcalf (2024) and discuss the impact of Industry 4.0 and/or Industry 5.0 on the sector in which I am involved or interested, through a specific information-system failure that had a significant impact and is not covered in the reading list.</p>
                 <p><strong>Structure set by the brief:</strong> an initial post of at least 200 words in Unit 1, at least two peer responses of 200&ndash;300 words in Unit 2 focusing on measures that could have prevented the incidents, and a 300-word summary post in Unit 3 drawing on the initial post, the peer feedback and the content of the three units. UoEO Harvard referencing throughout.</p>
                 <p>The forum contribution is not individually marked. It is a component of the e-portfolio submitted in Unit 12.</p>
@@ -102,12 +102,34 @@
 
             <section class="content-section" id="feedback-received">
                 <h2>My Thread: Feedback Received</h2>
-                <p class="deadline">Unit 2 &middot; A.B. replied on 24 October 2026</p>
-                <p>The reply is summarised in my own words rather than reproduced, and credited by initials.</p>
+                <p class="deadline">Unit 2 onwards &middot; A.B. replied on 24 October, P.M. on 5 November and S.M. on 2 December 2026</p>
+                <p>Replies are summarised in my own words rather than reproduced, and credited by initials. A.B.&rsquo;s reply came before my summary post, which answers it. P.M.&rsquo;s and S.M.&rsquo;s replies arrived after the summary was posted, so I answered each directly in the thread.</p>
                 <div class="assignment-box">
                     <h3>A.B.: a third option between prevention and manual downtime</h3>
                     <p>A.B. took up my distinction between preventing failures and limiting their consequences, and proposed a third option: anomaly detection that learns a laboratory&rsquo;s normal network and file activity, with an agent that isolates affected systems and prepares failover to a disaster-recovery site. The reply then questioned its own proposal. Attacks are rare, so even an accurate detector can raise more false alarms than real ones, and an unneeded failover could itself interrupt testing. It suggested a graded approach in which a human approves the final switch, and asked whether I would trust an agent to fail over automatically.</p>
                     <p><strong>What I did with it.</strong> My summary post answers the question: isolation within thresholds agreed in advance with clinical and IT leads, failover only with human approval. It also adds a data problem the proposal raises: a detector that learns what is normal needs trustworthy logs, which the Osaka hospital investigation showed may not exist after an attack.</p>
+                </div>
+                <div class="assignment-box">
+                    <h3>P.M.: segmentation and downtime exercises, 5 November 2026</h3>
+                    <p>P.M. agreed that demonstrated service continuity should come before expanding automation, and examined how a laboratory could stay connected while preventing a compromised account or device from exposing the wider service. The response proposed network segmentation between instruments, administrative workstations and backups, individual logins and multifactor authentication for remote access, while acknowledging that the NHLS account does not establish which control could have prevented the intrusion. P.M. added that segmentation should be tested against clinical workflows, as blocking an interface could itself disrupt orders or results, through downtime exercises that follow a specimen from request to result, measuring identification errors and whether urgent results reach the responsible clinician. Regarding training data, P.M. suggested documenting how results were collected during downtime, reconciling duplicate entries and flagging unresolved records before any use in model development. P.M. also asked what evidence my quality-led group would require from a downtime exercise before approving further automation.</p>
+                    <h3>My reply, 6 November 2026</h3>
+                    <p class="deadline">297 words</p>
+                    <p>Thank you for your thoughtful response.</p>
+                    <p>I would keep your two measures and add a third, with limits the group agrees on beforehand. Urgent results should reach the right clinician in time; after the NHLS attack, a hospital full blood count that should take under two hours took four (Cassim and Chapanduka, 2024, p. 19). No result should go out with the wrong patient&rsquo;s details. My addition extends your reconciliation point: results typed into the system should match the paper within the limit, because mistakes and missing data are expected (Cassim and Chapanduka, 2024, p. 20). If any limit is missed, the group should not approve more automation until that is fixed.</p>
+                    <p>With systems down, any new automated step would be off. A pass would only show that the service can continue without it, not that the step is safe. Nor would it show that records from a real outage are fit for ML training, because, as my post said, they may contain too many severe cases. I would check both separately.</p>
+                    <p>I work in the laboratory sector in Switzerland, and some colleagues live in France. When many Geneva border crossings closed for the G7 summit in &Eacute;vian (R&eacute;publique et canton de Gen&egrave;ve, 2026), some found access harder. During COVID-19, we had fewer people in the laboratory, while others worked remotely. Neither situation was a cyberattack, where systems and remote work may also be lost. I would run the same checks with some staff unable to come in and systems down, to see whether the right competencies are on site.</p>
+                    <p>A short exercise says little about a long outage: NHLS systems were completely down for 40 days (Cassim and Chapanduka, 2024, p. 22). I am unsure how long an exercise must run to say much about that.</p>
+                </div>
+                <div class="assignment-box">
+                    <h3>S.M.: offline backups and a timed restore, 2 December 2026</h3>
+                    <p>S.M. argued that preventive measures can fail even when basic security practices are in place. Following the 2017 NotPetya attack, Maersk reported that its updates and patches had not protected it, which, for S.M., made limiting consequences the more important half of my argument. S.M. also suggested two improvements to my proposed backup safeguard: keeping at least one backup offline, as ransomware can target accessible backups, and testing and timing a full restoration to establish how long the downtime procedure must support operations. Drawing a parallel with warehouse closures in logistics, S.M. asked how long a laboratory could rely on paper-based procedures before the quality of its operations began to decline.</p>
+                    <h3>My reply, 5 December 2026</h3>
+                    <p class="deadline">293 words</p>
+                    <p>Thank you for the Maersk example.</p>
+                    <p>Your two conditions fill a gap in my sources. Cassim and Chapanduka (2024, p. 21) and Lippi et al. (2025) both recommend daily backups, but neither mentions keeping a copy offline or testing a restore. The Osaka attack in my summary shows why. Its on-site backup device was encrypted, and the critical-care system&rsquo;s online-only backups were unusable. Off-site tapes could still be read (Osaka General Medical Center (OGMC), 2023, pp. 38&ndash;41). An offline copy also deals with A.B.&rsquo;s worry about backups that are not isolated.</p>
+                    <p>I would add two points to your timed restore. First, offline copies take extra steps to bring back. Osaka needed a tape reader and a server, and viewing pre-attack records took 10 days. The report recommends rehearsing these steps (OGMC, 2023, pp. 40, 58). Second, the paper phase does not end with the restore. Handwritten results must then be typed into the system, which will bring gaps and errors (Cassim and Chapanduka, 2024, p. 20). I would time the restore and the backlog check separately. Those errors could also reach future training data.</p>
+                    <p>On your question, speed, one part of quality, slipped at once. NHLS turnaround times were &ldquo;immediately prolonged&rdquo; (Cassim and Chapanduka, 2024, p. 19). So I would ask how long urgent results can still reach the right clinician in time. In both outages, core systems were down for about six weeks (Cassim and Chapanduka, 2024, p. 22; OGMC, 2023, p. 11). Paper may be needed for that long, though neither report shows it stays safe that long. I would test whether paper, plus sending some tests to another laboratory, could safely cover such a period.</p>
+                    <p>In your warehouse example, how do you decide in advance when to move volume elsewhere?</p>
                 </div>
             </section>
 
@@ -174,6 +196,16 @@
                     <img src="../assets/images/ml-cd1-summary-post.png" alt="Forum screenshot of my summary post posted on Tuesday 3 November 2026 at 08:46. A classmate&rsquo;s name and the citation of their reply are covered by grey boxes." width="1440" height="734" loading="lazy">
                     <figcaption>Screenshot 4. My summary post of 3 November 2026.</figcaption>
                 </figure>
+
+                <figure class="forum-shot">
+                    <img src="../assets/images/ml-cd1-reply-pm.png" alt="Forum screenshot of my reply titled Re: Peer Response, posted on Friday 6 November 2026 at 5:40 PM, on agreed limits for a downtime exercise. The classmate&rsquo;s name in the greeting is covered by a grey box." width="1440" height="734" loading="lazy">
+                    <figcaption>Screenshot 5. My reply to P.M., 6 November 2026.</figcaption>
+                </figure>
+
+                <figure class="forum-shot">
+                    <img src="../assets/images/ml-cd1-reply-sm.png" alt="Forum screenshot of my reply titled Re: Peer Response, posted on Saturday 5 December 2026 at 10:17 AM, on offline backups and timing a restore. Two classmates&rsquo; names are covered by grey boxes." width="1440" height="737" loading="lazy">
+                    <figcaption>Screenshot 6. My reply to S.M., 5 December 2026.</figcaption>
+                </figure>
             </section>
 
             <section class="content-section" id="ai-acknowledgement">
@@ -185,8 +217,8 @@
                 <h2>References</h2>
                 <div class="assignment-box">
                     <h3>A note on this list</h3>
-                    <p>One consolidated list replaces the four posted lists. Entries follow the module&rsquo;s Cite Them Right forms, so some differ in detail from the posts as submitted; the posts themselves are unchanged in the forum. The two lecturecasts are labelled 2026a and 2026b here, so the initial post&rsquo;s citation of the Unit 1 lecturecast reads 2026a.</p>
-                    <p>Classmates appear by initials only. In the forum, the summary post cites A.B.&rsquo;s reply by name with its own reference entry; here that citation and entry are removed and the contribution is credited by initials. Sources that classmates brought into their replies are left out of the list, since I have not read them.</p>
+                    <p>One consolidated list replaces the six posted lists. Entries follow the module&rsquo;s Cite Them Right forms, so some differ in detail from the posts as submitted; the posts themselves are unchanged in the forum. The two lecturecasts are labelled 2026a and 2026b here, so the initial post&rsquo;s citation of the Unit 1 lecturecast reads 2026a.</p>
+                    <p>Classmates appear by initials only. In the forum, the summary post cites A.B.&rsquo;s reply by name with its own reference entry, and my reply to S.M. names A.B.; here both are credited by initials. Sources that classmates brought into their replies are left out of the list, since I have not read them.</p>
                 </div>
                 <p>Axelsson, S. (2000) &lsquo;The base-rate fallacy and the difficulty of intrusion detection&rsquo;, <em>ACM Transactions on Information and System Security</em>, 3(3), pp. 186&ndash;205. Available at: <a href="https://doi.org/10.1145/357830.357849">https://doi.org/10.1145/357830.357849</a></p>
                 <p>Cassim, S. and Chapanduka, Z.C. (2024) &lsquo;Cyberattack on the National Health Laboratory Service of South Africa &ndash; implications, response and recommendations&rsquo;, <em>South African Medical Journal</em>, 114(12), e2549. Available at: <a href="https://doi.org/10.7196/SAMJ.2024.v114i12.2549">https://doi.org/10.7196/SAMJ.2024.v114i12.2549</a></p>
@@ -198,6 +230,7 @@
                 <p>Malone, A. (2025) &lsquo;New information supplement: payment page security and preventing e-skimming&rsquo;, <em>PCI Perspectives</em>, 10 March. Available at: <a href="https://blog.pcisecuritystandards.org/new-information-supplement-payment-page-security-and-preventing-e-skimming">https://blog.pcisecuritystandards.org/new-information-supplement-payment-page-security-and-preventing-e-skimming</a> (Accessed: 25 October 2026).</p>
                 <p>Metcalf, G.S. (2024) &lsquo;An introduction to Industry 5.0: history, foundations, and futures&rsquo;, in Nousala, S., Metcalf, G.S. and Ing, D. (eds) <em>Industry 4.0 to Industry 5.0: explorations in the transition from a techno-economic to a socio-technical future</em>. Singapore: Springer, pp. 1&ndash;29. Available at: <a href="https://doi.org/10.1007/978-981-99-9730-5_1">https://doi.org/10.1007/978-981-99-9730-5_1</a></p>
                 <p>Osaka General Medical Center (2023) <em>Ch&omacr;sa h&omacr;kokusho</em> [Investigation report] (in Japanese). Report of the Information Security Incident Investigation Committee. Osaka: Osaka Prefectural Hospital Organization, 28 March. Available at: <a href="https://www.gh.opho.jp/pdf/report_v01.pdf">https://www.gh.opho.jp/pdf/report_v01.pdf</a> (Accessed: 2 November 2026).</p>
+                <p>R&eacute;publique et canton de Gen&egrave;ve (2026) <em>G7 - Fermeture des fronti&egrave;res : perturbations d&egrave;s le 11 juin apr&egrave;s-midi</em>. Available at: <a href="https://www.ge.ch/actualite/g7-fermeture-frontieres-perturbations-11-juin-apres-midi-9-06-2026">https://www.ge.ch/actualite/g7-fermeture-frontieres-perturbations-11-juin-apres-midi-9-06-2026</a> (Accessed: 6 November 2026).</p>
                 <p>Rus, A.-C., El-Hajj, M. and Sarmah, D.K. (2024) &lsquo;NAISS: a reverse proxy approach to mitigate MageCart&rsquo;s e-skimmers in e-commerce&rsquo;, <em>Computers &amp; Security</em>, 140, 103797. Available at: <a href="https://doi.org/10.1016/j.cose.2024.103797">https://doi.org/10.1016/j.cose.2024.103797</a></p>
                 <p>University of Essex Online (2026a) &lsquo;Unit 1 Lecturecast: Introduction to Machine Learning&rsquo; [Lecturecast]. ML_PCOM7E: Machine Learning October 2026. University of Essex Online. Available at: https://www.my-course.co.uk/pluginfile.php/1659667/mod_scorm/content/1/scormcontent/index.html (Accessed: 21 October 2026).</p>
                 <p>University of Essex Online (2026b) &lsquo;Unit 3 Lecturecast: Correlation and Regression&rsquo; [Lecturecast]. ML_PCOM7E: Machine Learning October 2026. University of Essex Online. Available at: https://www.my-course.co.uk/pluginfile.php/1659683/mod_scorm/content/2/scormcontent/index.html (Accessed: 22 October 2026).</p>
