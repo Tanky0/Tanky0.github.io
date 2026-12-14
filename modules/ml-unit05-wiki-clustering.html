@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#FBFAF7">
     <title>Wiki Activity: Clustering - Anne Dayer</title>
-    <meta name="description" content="Machine Learning Unit 5 wiki activity: two k-means animations and a short Python check, showing that k-means finds groups even in evenly spread data.">
+    <meta name="description" content="Machine Learning Unit 5 wiki activity: two k-means animations, a short Python check and two peer replies, showing that k-means finds groups even in evenly spread data.">
     <meta name="author" content="Anne Dayer">
     <link rel="canonical" href="https://tanky0.github.io/modules/ml-unit05-wiki-clustering.html">
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Anne Dayer - MSc AI ePortfolio">
     <meta property="og:title" content="Wiki Activity: Clustering - Anne Dayer">
-    <meta property="og:description" content="Machine Learning Unit 5 wiki activity: two k-means animations and a short Python check, showing that k-means finds groups even in evenly spread data.">
+    <meta property="og:description" content="Machine Learning Unit 5 wiki activity: two k-means animations, a short Python check and two peer replies, showing that k-means finds groups even in evenly spread data.">
     <meta property="og:url" content="https://tanky0.github.io/modules/ml-unit05-wiki-clustering.html">
     <meta property="og:image" content="https://tanky0.github.io/assets/images/og-image.jpg">
     <meta property="og:image:width" content="1200">
@@ -123,7 +123,7 @@
             <section class="content-section" id="the-activity">
                 <h2>The Activity</h2>
 
-                <p class="deadline"><strong>Unit 5</strong> &middot; Posted 29 October 2026, peer reply 20 November 2026 &middot; Tutor: Dr Elizabeth Oladapo &middot; Evidences learning outcomes 1 and 2</p>
+                <p class="deadline"><strong>Unit 5</strong> &middot; Posted 29 October 2026, peer replies 20 November and 14 December 2026 &middot; Tutor: Dr Elizabeth Oladapo &middot; Evidences learning outcomes 1 and 2</p>
 
                 <p><strong>Activity guidance:</strong> watch two clustering animations and relate each to the logic of the k-means algorithm, starting the second with &lsquo;I&rsquo;ll Choose&rsquo; followed by &lsquo;Uniform Points&rsquo;; share thoughts on both in the module wiki and comment on peers&rsquo; posts.</p>
             </section>
@@ -140,6 +140,7 @@
                         <tr><td>Animation 2 (Harris, 2014)</td><td>Ten centres bunched in the middle of evenly spread points</td><td>K-means still produced ten tidy regions; restarts cannot fix this.</td></tr>
                         <tr><td>Python check (250 points, 3 samples)</td><td>SSE and silhouette for k = 1 to 8, on even points and on four simulated groups</td><td>Even points: silhouette 0.36 to 0.42 for every k. Four groups: 0.76 to 0.78 at k = 4.</td></tr>
                         <tr><td>Peer reply (20 November)</td><td>Replied to a peer&rsquo;s post on the same animations</td><td>The silhouette is defined only for two or more groups (Rousseeuw, 1987), so it cannot compare a split with one group; in real patient data the checks found no clear number of groups (Lugner et al., 2021).</td></tr>
+                        <tr><td>Second peer reply (14 December)</td><td>Replied to a peer&rsquo;s post warning against reporting one run as the structure of the data</td><td>Restarts and k-means++ only change the starting points (Arthur and Vassilvitskii, 2007). Resampling checks each cluster&rsquo;s stability, but a stable cluster can still be meaningless (Hennig, 2007).</td></tr>
                     </tbody>
                 </table>
                 </div>
@@ -165,9 +166,23 @@
 
                 <p>So before clusters are used to make decisions about people, I think we should check what they add for the job they are meant to do, compared with a simpler method. We should also think about what happens to the people affected. Do you think clusters can still be useful when the evidence for real groups is this weak?</p>
 
-                <h3>Feedback on my post, 15 November 2026</h3>
+                <h3>My reply to a second peer&rsquo;s post, 14 December 2026</h3>
 
-                <p>L.K. commented that my notebook test raised the question of whether validation methods can show that meaningful clusters exist at all, and suggested trying the gap statistic in my notebook. Answering my closing question, L.K. would treat customer segments as working categories only if they stay stable across samples and show real differences in behaviour.</p>
+                <p>Your warning about presenting one run as &ldquo;the&rdquo; structure of the data is the part I would build on. My initial post asked whether divisions on uniform points meant anything. Your point holds even where real groups exist, since one unlucky start can still be reported as settled.</p>
+
+                <p>Restarts and k-means++ (Arthur and Vassilvitskii, 2007) help, but they only change the starting points on the same data. Hennig (2007) tests something different: how the clustering responds to resampling. He reruns it on samples drawn from the same dataset and, cluster by cluster, compares each original group with its closest match. The comparison uses the Jaccard similarity, the points two groups share as a proportion of all points in either, and a group counts as dissolved in a sample when this falls to 0.5 or below.</p>
+
+                <p>He treats low stability as a warning of a serious problem. High stability is no proof that a group is real, because a rigid method can keep producing the same meaningless cluster, so he recommends a subject-matter check as well. I wonder whether the tidy regions on uniform points would appear stable under resampling for exactly that reason.</p>
+
+                <p>For your customer-offer example, if some customers moved between groups, and so between offers, from one sample to the next, would you investigate the least stable group before using the clusters to set different offers?</p>
+
+                <h3>Feedback on my post</h3>
+
+                <p><strong>15 November 2026.</strong> L.K. commented that my notebook test raised the question of whether validation methods can show that meaningful clusters exist at all, and suggested trying the gap statistic in my notebook. Answering my closing question, L.K. would treat customer segments as working categories only if they stay stable across samples and show real differences in behaviour.</p>
+
+                <p><strong>20 November 2026.</strong> D.M. picked up my example of two similar customers getting different offers. If a small change in scaling moved the boundary while the customers stayed much alike, D.M. would check the original measurements and not use the cluster label alone to justify a different offer.</p>
+
+                <p><strong>8 December 2026.</strong> J.S. agreed that k-means can create clusters where the data has no real groups, found the elbow and silhouette explanation useful, and asked whether combining k-means with domain knowledge could show whether the groups mean anything.</p>
             </section>
 
             <section class="content-section" id="evidence">
@@ -180,7 +195,7 @@
                 <a href="https://github.com/Tanky0/Tanky0.github.io/commits/main/assets/documents/ML_Unit05_KMeans_Check_Notebook.ipynb" class="download-link">Commit history (GitHub)</a>
                 <a href="../assets/documents/ML_Unit05_Wiki_Clustering.pdf" class="download-link" target="_blank" rel="noopener noreferrer">Wiki post (PDF)<span class="visually-hidden"> (opens in new tab)</span></a>
 
-                <p>The module wiki does not keep the author&rsquo;s name or the date of a post, so my commit of the post and this page is the record of both. Comments do show both, so Screenshot 3 records my reply directly.</p>
+                <p>The module wiki does not keep the author&rsquo;s name or the date of a post, so my commit of the post and this page is the record of both. Comments do show both, so Screenshots 3 and 4 record my replies directly.</p>
 
                 <figure>
                     <img src="../assets/images/ml-unit05-wiki-commit-name.png" alt="GitHub page for commit 33f53ce, with the author card open showing Tanky0, Anne Dayer." width="1440" height="301" loading="lazy">
@@ -197,6 +212,11 @@
                     <figcaption>Screenshot 3. My reply to a peer&rsquo;s post in the module wiki, shown under my name on 20 November 2026 at 9:53.</figcaption>
                 </figure>
 
+                <figure>
+                    <img src="../assets/images/ml-unit05-wiki-peer-reply-2.png" alt="Comments panel of the module wiki, showing a comment by Anne Dayer posted on Monday 14 December 2026 at 2:36 PM: my reply to a second peer&rsquo;s post, with its references to Arthur and Vassilvitskii (2007) and Hennig (2007)." width="1440" height="319" loading="lazy">
+                    <figcaption>Screenshot 4. My reply to a second peer&rsquo;s post in the module wiki, shown under my name on 14 December 2026 at 14:36.</figcaption>
+                </figure>
+
             </section>
 
             <section class="content-section" id="ai-acknowledgement">
@@ -209,8 +229,10 @@
                 <h2>References</h2>
 
                 <div class="reflist">
+                    <p>Arthur, D. and Vassilvitskii, S. (2007) &lsquo;k-means++: the advantages of careful seeding&rsquo;, <em>Proceedings of the Eighteenth Annual ACM-SIAM Symposium on Discrete Algorithms</em>. New Orleans, 7&ndash;9 January. Philadelphia: Society for Industrial and Applied Mathematics, pp. 1027&ndash;1035. Available at: https://theory.stanford.edu/~sergei/papers/kMeansPP-soda.pdf (Accessed: 14 December 2026).</p>
                     <p>G&eacute;ron, A. (2025) <em>Hands-On Machine Learning with Scikit-Learn and PyTorch</em>. Santa Rosa: O&rsquo;Reilly.</p>
                     <p>Harris, N. (2014) &lsquo;Visualizing k-means clustering&rsquo;, <em>Naftali Harris</em> [Blog], 19 January. Available at: https://www.naftaliharris.com/blog/visualizing-k-means-clustering/ (Accessed: 27 October 2026).</p>
+                    <p>Hennig, C. (2007) &lsquo;Cluster-wise assessment of cluster stability&rsquo;, <em>Computational Statistics &amp; Data Analysis</em>, 52(1), pp. 258&ndash;271. Available at: https://doi.org/10.1016/j.csda.2006.11.025.</p>
                     <p>Lugner, M. <em>et al.</em> (2021) &lsquo;Comparison between data-driven clusters and models based on clinical features to predict outcomes in type 2 diabetes: nationwide observational study&rsquo;, <em>Diabetologia</em>, 64(9), pp. 1973&ndash;1981. Available at: https://doi.org/10.1007/s00125-021-05485-5.</p>
                     <p>Rousseeuw, P.J. (1987) &lsquo;Silhouettes: a graphical aid to the interpretation and validation of cluster analysis&rsquo;, <em>Journal of Computational and Applied Mathematics</em>, 20, pp. 53&ndash;65. Available at: https://doi.org/10.1016/0377-0427(87)90125-7.</p>
                     <p>Shabalin, A.A. (no date) <em>K-means clustering, starting with 4 left-most points</em> [Animation]. Available at: https://shabal.in/visuals/kmeans/2.html (Accessed: 27 October 2026).</p>
